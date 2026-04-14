@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demander une démo — Requea, expert LoRaWAN</title>
+<meta name="description" content="Réservez votre démo gratuite avec un ingénieur LoRaWAN Requea. Plateforme IoT souveraine, déployée chez +50 collectivités depuis 2014.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F5F4F0;color:#212529}
+
+nav{background:#212529;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{color:#fff;font-size:17px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.nav-logo span{color:#AB2346}
+.nav-cta{background:#AB2346;color:#fff;font-size:12px;font-weight:600;padding:8px 18px;border-radius:5px;border:none;cursor:pointer}
+.nav-cta:hover{background:#8C1C38}
+
+.hero{background:#212529;padding:40px 40px 36px}
+.hero-inner{max-width:1100px;margin:0 auto;display:flex;gap:32px;align-items:flex-start}
+.hero-left{flex:1.1}
+.badge{display:inline-block;background:rgba(171,35,70,.2);color:#F4859A;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:12px;border:1px solid rgba(171,35,70,.35)}
+.hero-h1{color:#fff;font-size:28px;font-weight:700;line-height:1.3;margin-bottom:10px}
+.hero-sub{color:#9BACC8;font-size:13.5px;line-height:1.65;margin-bottom:18px}
+.bullets{display:flex;flex-direction:column;gap:7px}
+.bullet{display:flex;align-items:center;gap:9px;color:#C8D6EC;font-size:12.5px}
+.bdot{width:6px;height:6px;border-radius:50%;background:#AB2346;flex-shrink:0}
+
+.hero-right{width:250px;flex-shrink:0}
+.form-card{background:#fff;border-radius:10px;padding:20px 18px}
+.form-title{font-size:14px;font-weight:700;color:#212529;margin-bottom:3px}
+.form-sub{font-size:11px;color:#888;margin-bottom:14px}
+.form-card input,.form-card select{width:100%;border:1px solid #D0D5DD;border-radius:5px;padding:9px 11px;font-size:12px;color:#212529;margin-bottom:9px;display:block;background:#fff;outline:none}
+.form-card input:focus,.form-card select:focus{border-color:#AB2346}
+.form-btn{width:100%;background:#AB2346;color:#fff;border:none;border-radius:5px;padding:11px;font-size:13px;font-weight:700;cursor:pointer}
+.form-btn:hover{background:#8C1C38}
+.form-micro{text-align:center;font-size:10px;color:#999;margin-top:8px}
+
+.stats{background:#fff;border-top:1px solid #E0DDD5;border-bottom:1px solid #E0DDD5;padding:18px 40px}
+.stats-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-around}
+.stat{text-align:center}
+.stat-num{font-size:26px;font-weight:800;color:#AB2346}
+.stat-lbl{font-size:11px;color:#666;margin-top:2px}
+
+.section{padding:36px 40px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-title{font-size:20px;font-weight:700;color:#212529;margin-bottom:6px}
+.section-sub{font-size:13px;color:#666;margin-bottom:20px}
+.divider{border:none;border-top:1px solid #E0DDD5}
+
+.logos-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.logo-pill{background:#fff;border:1px solid #E0DDD5;border-radius:7px;padding:8px 16px;font-size:12px;font-weight:600;color:#666}
+
+.cards-row{display:flex;gap:14px}
+.feat-card{flex:1;background:#fff;border-radius:10px;padding:18px;border:1px solid #E0DDD5}
+.feat-icon{width:36px;height:36px;border-radius:8px;background:#F5E8EC;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.feat-icon svg{width:18px;height:18px}
+.feat-title{font-size:13px;font-weight:700;color:#212529;margin-bottom:5px}
+.feat-desc{font-size:12px;color:#666;line-height:1.55}
+
+/* === INFOGRAPHIE ANIMÉE === */
+.infog-section{background:#212529;padding:40px 40px}
+.infog-section-inner{max-width:1100px;margin:0 auto}
+.infog-section-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:6px}
+.infog-section-sub{font-size:13px;color:#8A95A3;margin-bottom:24px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.tab{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid #3A3F45;color:#8A95A3;background:transparent;transition:all .2s}
+.tab.active{background:#AB2346;border-color:#AB2346;color:#fff}
+.tab:hover:not(.active){border-color:#6C757D;color:#C8D0D8}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.feat-item{background:#2C3137;border:1px solid #3A3F45;border-radius:10px;padding:18px;cursor:default;transition:border-color .2s,transform .15s;opacity:0;transform:translateY(16px)}
+.feat-item.vis{opacity:1;transform:translateY(0);transition:opacity .35s ease,transform .35s ease,border-color .2s}
+.feat-item:hover{border-color:#AB2346;transform:translateY(-2px)}
+
+.fi-icon{width:34px;height:34px;border-radius:8px;background:rgba(171,35,70,.15);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.fi-icon svg{width:17px;height:17px}
+.fi-title{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.fi-desc{font-size:11px;color:#8A95A3;line-height:1.5;margin-bottom:10px}
+.fi-tags{display:flex;flex-direction:column;gap:5px}
+.fi-tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:10px;width:fit-content}
+.t-yes{background:rgba(171,35,70,.18);color:#F4859A}
+.t-no{background:rgba(58,63,69,.6);color:#6A7280}
+.tdot-y{width:5px;height:5px;border-radius:50%;background:#AB2346;flex-shrink:0}
+.tdot-n{width:5px;height:5px;border-radius:50%;background:#4A5260;flex-shrink:0}
+
+.infog-counter{display:flex;justify-content:center;gap:40px;margin-top:24px;padding-top:20px;border-top:1px solid #3A3F45}
+.ic{text-align:center}
+.ic-num{font-size:24px;font-weight:800;color:#AB2346}
+.ic-lbl{font-size:10.5px;color:#8A95A3;margin-top:2px}
+.ic-bar{height:3px;background:#3A3F45;border-radius:2px;margin-top:5px;overflow:hidden;width:80px}
+.ic-fill{height:100%;background:#AB2346;border-radius:2px;width:0;transition:width .9s ease}
+
+.testis{display:flex;gap:14px}
+.testi{flex:1;background:#fff;border:1px solid #E0DDD5;border-radius:10px;padding:16px}
+.stars{color:#E8C96A;font-size:13px;margin-bottom:6px}
+.testi-quote{font-size:12.5px;color:#212529;line-height:1.6;margin-bottom:10px;font-style:italic}
+.testi-author{font-size:12px;font-weight:700;color:#212529}
+.testi-role{font-size:11px;color:#888}
+
+.process-row{display:flex;align-items:stretch}
+.step{flex:1;text-align:center;padding:16px 10px;position:relative}
+.step:not(:last-child)::after{content:'→';position:absolute;right:-6px;top:50%;transform:translateY(-50%);font-size:16px;color:#C0BAB0}
+.step-num{width:30px;height:30px;border-radius:50%;background:#AB2346;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.step-title{font-size:12.5px;font-weight:700;color:#212529;margin-bottom:3px}
+.step-lbl{font-size:11px;color:#888;line-height:1.45}
+
+.cta-band{background:#212529;padding:36px 40px;text-align:center}
+.cta-band h3{color:#fff;font-size:20px;font-weight:700;margin-bottom:8px}
+.cta-band p{color:#9BACC8;font-size:13px;margin-bottom:20px}
+.cta-btns{display:flex;gap:12px;justify-content:center}
+.btn-p{background:#AB2346;color:#fff;border:none;padding:12px 28px;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-p:hover{background:#8C1C38}
+.btn-s{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:12px 28px;border-radius:6px;font-size:13px;cursor:pointer}
+.btn-s:hover{background:rgba(255,255,255,.08)}
+
+footer{background:#1A1E22;padding:16px 40px;text-align:center;font-size:11px;color:#555}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">REQ<span>U</span>EA</div>
+  <button class="nav-cta" onclick="document.getElementById('form-hero').scrollIntoView({behavior:'smooth'})">Demander une démo</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <span class="badge">Expert LoRaWAN depuis 2014</span>
+      <h1 class="hero-h1">Déployez votre réseau IoT LoRaWAN<br>sans dépendre d'un opérateur</h1>
+      <p class="hero-sub">Plateforme de cœur de réseau utilisée par +50 collectivités et industriels.<br>Données hébergées en France, réversibilité totale garantie.</p>
+      <div class="bullets">
+        <div class="bullet"><span class="bdot"></span>Opérationnel en 30 jours</div>
+        <div class="bullet"><span class="bdot"></span>Sans abonnement SIM ni 4G</div>
+        <div class="bullet"><span class="bdot"></span>Support ingénieurs FR dédié</div>
+        <div class="bullet"><span class="bdot"></span>Données 100% hébergées en France</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="form-card" id="form-hero">
+        <div class="form-title">Réservez votre démo gratuite</div>
+        <div class="form-sub">Réponse sous 24h par un ingénieur IoT</div>
+        <input type="text" placeholder="Prénom Nom">
+        <input type="email" placeholder="Email professionnel">
+        <select><option value="">Votre secteur</option><option>Eau / collectivité</option><option>Industrie IoT</option><option>Télécom / IT</option><option>Environnement</option><option>Autre</option></select>
+        <input type="text" placeholder="Nom de votre entreprise">
+        <button class="form-btn">Réserver ma démo gratuite</button>
+        <div class="form-micro">Sans engagement — 30 min avec un expert</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-lbl">ans d'expertise</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-lbl">réseaux déployés</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">données en France</div></div>
+    <div class="stat"><div class="stat-num">30j</div><div class="stat-lbl">mise en production</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+<section class="section">
+  <div class="section-inner">
+    <div class="section-title">Ils nous font confiance</div>
+    <div class="logos-row">
+      <div class="logo-pill">Collectivité A</div>
+      <div class="logo-pill">Industriel B</div>
+      <div class="logo-pill">Syndicat des eaux C</div>
+      <div class="logo-pill">Agglomération D</div>
+      <div class="logo-pill">+ 46 clients</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+<section class="section" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-title">Ce que vous obtenez</div>
+    <div class="cards-row">
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" fill="#AB2346"/><rect x="10" y="2" width="6" height="6" rx="1.5" fill="#AB2346"/><rect x="2" y="10" width="6" height="6" rx="1.5" fill="#AB2346"/><rect x="10" y="10" width="6" height="6" rx="1.5" fill="#F4859A" opacity=".6"/></svg></div>
+        <div class="feat-title">Réseau LoRaWAN privé</div>
+        <div class="feat-desc">Infrastructure 100% maîtrisée, indépendante des opérateurs. Aucune dépendance fournisseur.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6" stroke="#AB2346" stroke-width="1.5"/><path d="M9 6v3l2.5 2.5" stroke="#AB2346" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="feat-title">Opérationnel en 30 jours</div>
+        <div class="feat-desc">Déploiement cadré avec nos ingénieurs. Accompagnement de la conception à la mise en prod.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon"><svg viewBox="0 0 18 18" fill="none"><path d="M9 2L2 5.5v5c0 3.5 3.5 6 7 6.5 3.5-.5 7-3 7-6.5v-5L9 2z" fill="#F5E8EC" stroke="#AB2346" stroke-width="1.2"/><path d="M6 9l2 2 4-4" stroke="#AB2346" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="feat-title">Données souveraines FR</div>
+        <div class="feat-desc">Hébergement en France, RGPD natif, réversibilité totale garantie contractuellement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFOGRAPHIE ANIMÉE ===== -->
+<section class="infog-section">
+  <div class="infog-section-inner">
+    <div class="infog-section-title">Toutes les fonctionnalités Requea</div>
+    <div class="infog-section-sub">Explorez par catégorie — comparez avec et sans plateforme dédiée</div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="feat-grid" id="feat-grid"></div>
+
+    <div class="infog-counter">
+      <div class="ic"><div class="ic-num" id="cnt-t">14</div><div class="ic-lbl">fonctionnalités</div><div class="ic-bar"><div class="ic-fill" id="pb-t" style="width:100%"></div></div></div>
+      <div class="ic"><div class="ic-num" id="cnt-a">14</div><div class="ic-lbl">disponibles dans Requea</div><div class="ic-bar"><div class="ic-fill" id="pb-a"></div></div></div>
+      <div class="ic"><div class="ic-num" id="cnt-n">0</div><div class="ic-lbl">absentes sans plateforme</div><div class="ic-bar"><div class="ic-fill" id="pb-n" style="background:#4A5260"></div></div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== MOTION DESIGN 30s — 2.5s/slide ===== -->
+<section style="background:#0A0C0E;padding:40px 40px">
+<div style="max-width:1100px;margin:0 auto">
+<div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px">Découvrez toutes les fonctionnalités en 30 secondes</div>
+<div style="font-size:13px;color:#555;margin-bottom:24px">Appuyez sur lecture — naviguez avec les points ou la barre de progression</div>
+<div id="REQVID2">
+<style>
+#REQVID2 *{box-sizing:border-box;margin:0;padding:0;font-family:"Arial Black",Arial,sans-serif}
+.m2-player{width:100%;border-radius:10px;overflow:hidden;background:#111}
+.m2-screen{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden}
+.m2-sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:0;z-index:1;opacity:0;pointer-events:none}.m2-inner{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;flex:1;padding:8% 10%;overflow:hidden}
+.m2-sl.m2-on{opacity:1;pointer-events:auto}
+.m2-sl.m2-ein{animation:m2ein .18s cubic-bezier(.16,1,.3,1) forwards}
+.m2-sl.m2-eout{animation:m2eout .13s cubic-bezier(.7,0,.9,.5) forwards;z-index:0}
+@keyframes m2ein{from{transform:translateX(50px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes m2eout{from{transform:translateX(0);opacity:1}to{transform:translateX(-40px);opacity:0}}
+.m2-b0{background:#212529}.m2-b1{background:#AB2346}.m2-b2{background:#1A2744}
+.m2-b3{background:#0F4C35}.m2-b4{background:#1A3A5C}.m2-b5{background:#2D1B5E}
+.m2-b6{background:#6B1A1A}.m2-b7{background:#0D3348}.m2-b8{background:#1A3A1A}
+.m2-b9{background:#3D1A5E}.m2-b10{background:#AB2346}.m2-b11{background:#212529}
+.m2-big{font-size:clamp(32px,9.5vw,92px);font-weight:900;color:#fff;line-height:.95;text-transform:uppercase;letter-spacing:-2px}
+.m2-med{font-size:clamp(13px,3.5vw,36px);font-weight:700;color:rgba(255,255,255,.8);text-transform:uppercase;letter-spacing:2px;line-height:1.2}
+.m2-sml{font-size:clamp(8px,1.6vw,16px);font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:4px}
+.m2-acc{font-size:clamp(8px,1.5vw,15px);font-weight:700;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:3px;margin-top:8px;text-align:center}
+.m2-cnt{font-size:clamp(44px,12vw,118px);font-weight:900;color:#fff;line-height:.85;letter-spacing:-4px}
+.m2-wi{display:inline-block;overflow:hidden}
+.m2-wi-i{display:inline-block;transform:translateY(105%)}
+.m2-tag{display:inline-block;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);font-size:clamp(7px,1.2vw,12px);font-weight:700;padding:3px 11px;border-radius:3px;color:rgba(255,255,255,.65);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:7px;align-self:center}
+.m2-bar{height:4px;background:rgba(255,255,255,.22);border-radius:2px;margin:7px auto 10px;width:0}
+.m2-rib{background:#fff;display:inline-block;padding:5px 18px;transform:scaleX(0);transform-origin:center}
+.m2-rib span{font-size:clamp(9px,1.8vw,18px);font-weight:900;color:#AB2346;letter-spacing:3px;text-transform:uppercase}
+.m2-vs{margin-top:clamp(5px,1.2vw,10px);display:flex;flex-direction:column;gap:4px;align-items:center}
+.m2-vr{display:flex;align-items:center;gap:7px;opacity:0;transform:translateX(-14px)}
+.m2-vt{font-size:clamp(8px,1.5vw,14px);font-weight:700;letter-spacing:.3px}
+.m2-vd{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.m2-sc{position:absolute;bottom:14px;right:18px;font-size:10px;color:rgba(255,255,255,.14);font-family:"Courier New",monospace;letter-spacing:1px}
+.m2-tb{position:absolute;bottom:0;left:0;height:3px;background:rgba(255,255,255,.4);width:0;z-index:5}
+.m2-ctrl{background:#0A0C0E;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.m2-pb{width:36px;height:36px;border-radius:50%;background:#AB2346;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.m2-pb:active{transform:scale(.92)}
+.m2-pb svg{fill:#fff;width:13px;height:13px}
+.m2-pw{flex:1;height:3px;background:#222;border-radius:2px;cursor:pointer;position:relative}
+.m2-pf{height:100%;background:#AB2346;border-radius:2px;width:0;pointer-events:none}
+.m2-ph{width:12px;height:12px;border-radius:50%;background:#AB2346;position:absolute;top:50%;transform:translate(-50%,-50%);left:0;pointer-events:none}
+.m2-td{font-size:11px;color:#444;min-width:60px;text-align:right;font-family:"Courier New",monospace;font-weight:700}
+.m2-dts{display:flex;gap:3px;align-items:center}
+.m2-dt{width:5px;height:5px;border-radius:50%;background:#222;border:none;cursor:pointer;transition:all .15s;padding:0}
+.m2-dt.m2-on{background:#AB2346;width:14px;border-radius:3px}
+</style>
+<div class="m2-player">
+<div class="m2-screen" id="M2SCR">
+<div class="m2-sl m2-b0 m2-on" id="m2s0"><div class="m2-inner"><div class="m2-sml" style="margin-bottom:6px;opacity:.5">plateforme IoT LoRaWAN</div><div class="m2-wi"><div class="m2-wi-i" style="font-size:clamp(34px,10.5vw,100px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:-3px;line-height:.9">REQUEA</div></div><div style="margin:9px 0"><div class="m2-rib" id="m2r0"><span>en chiffres</span></div></div><div class="m2-sml" style="margin-top:8px;opacity:.3">14 fonctionnalités · made in France</div></div><div class="m2-tb" id="m2tb0"></div><div class="m2-sc">00/11</div></div>
+<div class="m2-sl m2-b1" id="m2s1"><div class="m2-inner"><div class="m2-tag">Réseau IoT</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-med">déploiement</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(26px,7.5vw,76px)">LoRaWAN</div></div><div class="m2-wi"><div class="m2-wi-i m2-med">privé &amp; maîtrisé</div></div><div class="m2-vs"><div class="m2-vr"><span class="m2-vd" style="background:#fff"></span><span class="m2-vt" style="color:#fff">Requea : clé en main, 30 jours</span></div><div class="m2-vr"><span class="m2-vd" style="background:rgba(255,255,255,.2)"></span><span class="m2-vt" style="color:rgba(255,255,255,.28)">Sans : expertise réseau requise</span></div></div></div><div class="m2-tb" id="m2tb1"></div><div class="m2-sc">01/11</div></div>
+<div class="m2-sl m2-b2" id="m2s2"><div class="m2-inner"><div class="m2-tag">Réseau IoT</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i" style="font-size:clamp(52px,14vw,138px);font-weight:900;color:#fff;line-height:.82;letter-spacing:-5px">0</div></div><div class="m2-wi"><div class="m2-wi-i m2-med">abonnement SIM ni 4G</div></div><div class="m2-acc">infrastructure 100% maîtrisée · indépendante</div></div><div class="m2-tb" id="m2tb2"></div><div class="m2-sc">02/11</div></div>
+<div class="m2-sl m2-b3" id="m2s3"><div class="m2-inner"><div class="m2-tag">Données</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-sml" style="opacity:.7">collecte</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(22px,6.5vw,66px)">multi-capteurs</div></div><div class="m2-wi"><div class="m2-wi-i m2-med">centralisée. temps réel.</div></div><div class="m2-vs"><div class="m2-vr"><span class="m2-vd" style="background:#fff"></span><span class="m2-vt" style="color:#fff">Requea : agrégation automatique</span></div><div class="m2-vr"><span class="m2-vd" style="background:rgba(255,255,255,.2)"></span><span class="m2-vt" style="color:rgba(255,255,255,.28)">Sans : scripts sur mesure</span></div></div></div><div class="m2-tb" id="m2tb3"></div><div class="m2-sc">03/11</div></div>
+<div class="m2-sl m2-b4" id="m2s4"><div class="m2-inner"><div class="m2-tag">Données</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-sml" style="opacity:.7">télérelève</div></div><div class="m2-wi"><div class="m2-wi-i m2-big">eau.</div></div><div class="m2-wi"><div class="m2-wi-i m2-big">énergie.</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(20px,5.5vw,56px)">gaz.</div></div><div class="m2-acc">index auto · détection fuites · 0 déplacement</div></div><div class="m2-tb" id="m2tb4"></div><div class="m2-sc">04/11</div></div>
+<div class="m2-sl m2-b5" id="m2s5"><div class="m2-inner"><div class="m2-tag">Supervision</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-big">temps</div></div><div class="m2-wi"><div class="m2-wi-i m2-big">réel.</div></div><div class="m2-wi"><div class="m2-wi-i m2-med">chaque objet · chaque seconde</div></div><div class="m2-vs"><div class="m2-vr"><span class="m2-vd" style="background:#fff"></span><span class="m2-vt" style="color:#fff">Requea : dashboard live + alertes</span></div><div class="m2-vr"><span class="m2-vd" style="background:rgba(255,255,255,.2)"></span><span class="m2-vt" style="color:rgba(255,255,255,.28)">Sans : surveillance manuelle</span></div></div></div><div class="m2-tb" id="m2tb5"></div><div class="m2-sc">05/11</div></div>
+<div class="m2-sl m2-b6" id="m2s6"><div class="m2-inner"><div class="m2-tag">Supervision</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-sml" style="opacity:.7">anomalie détectée</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(24px,7vw,72px)">alerte</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(20px,5.5vw,58px)">instantanée.</div></div><div class="m2-acc">email · webhook · seuils paramétrables</div></div><div class="m2-tb" id="m2tb6"></div><div class="m2-sc">06/11</div></div>
+<div class="m2-sl m2-b7" id="m2s7"><div class="m2-inner"><div class="m2-tag">Intégration</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-big">API</div></div><div class="m2-wi"><div class="m2-wi-i m2-med">REST ouverte</div></div><div class="m2-vs" style="margin-top:12px"><div class="m2-vr"><span class="m2-vd" style="background:#fff"></span><span class="m2-vt" style="color:#fff">ERP · SCADA · SIG · outils métiers</span></div><div class="m2-vr"><span class="m2-vd" style="background:rgba(255,255,255,.2)"></span><span class="m2-vt" style="color:rgba(255,255,255,.28)">Sans : dev spécifiques requis</span></div></div></div><div class="m2-tb" id="m2tb7"></div><div class="m2-sc">07/11</div></div>
+<div class="m2-sl m2-b8" id="m2s8"><div class="m2-inner"><div class="m2-tag">Sécurité</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-sml" style="opacity:.7">hébergement</div></div><div class="m2-wi"><div class="m2-wi-i m2-big">100%</div></div><div class="m2-wi"><div class="m2-wi-i m2-big">France.</div></div><div class="m2-acc">RGPD natif · données souveraines</div></div><div class="m2-tb" id="m2tb8"></div><div class="m2-sc">08/11</div></div>
+<div class="m2-sl m2-b9" id="m2s9"><div class="m2-inner"><div class="m2-tag">Sécurité</div><div class="m2-bar"></div><div class="m2-wi"><div class="m2-wi-i m2-big">zéro</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(20px,5.5vw,58px)">lock-in.</div></div><div class="m2-wi"><div class="m2-wi-i m2-med">migration libre garantie</div></div><div class="m2-acc">architecture ouverte · vos données vous appartiennent</div></div><div class="m2-tb" id="m2tb9"></div><div class="m2-sc">09/11</div></div>
+<div class="m2-sl m2-b10" id="m2s10"><div class="m2-inner"><div class="m2-tag">Requea en chiffres</div><div class="m2-bar"></div><div style="display:flex;align-items:baseline;gap:clamp(6px,2.5vw,24px);flex-wrap:wrap"><div><div class="m2-cnt" id="m2c1">0</div><div class="m2-sml" style="margin-top:4px">ans d'expertise</div></div><div style="font-size:clamp(20px,5vw,58px);font-weight:900;color:rgba(255,255,255,.1)">+</div><div><div class="m2-cnt" id="m2c2">0</div><div class="m2-sml" style="margin-top:4px">réseaux déployés</div></div></div><div class="m2-wi" style="margin-top:10px"><div class="m2-wi-i m2-med">en France · depuis 2014</div></div></div><div class="m2-tb" id="m2tb10"></div><div class="m2-sc">10/11</div></div>
+<div class="m2-sl m2-b11" id="m2s11"><div class="m2-inner"><div class="m2-sml" style="opacity:.3;margin-bottom:10px">prêt à déployer ?</div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(26px,8vw,82px)">demandez</div></div><div class="m2-wi"><div class="m2-wi-i m2-big" style="font-size:clamp(26px,8vw,82px)">une démo.</div></div><div style="margin:10px 0"><div class="m2-rib" id="m2r11"><span>gratuite · sans engagement</span></div></div><div class="m2-sml" style="margin-top:6px;opacity:.28">requea.com</div></div><div class="m2-tb" id="m2tb11"></div><div class="m2-sc">11/11</div></div>
+</div>
+<div class="m2-ctrl">
+  <button class="m2-pb" id="M2BTN" onclick="M2.tog()"><svg viewBox="0 0 14 16" id="M2ICO"><polygon points="2,0 14,8 2,16"/></svg></button>
+  <div class="m2-pw" id="M2PW" onclick="M2.seek(event)"><div class="m2-pf" id="M2PF"></div><div class="m2-ph" id="M2PH"></div></div>
+  <span class="m2-td" id="M2TD">0:00 / 0:30</span>
+  <div class="m2-dts" id="M2DTS"></div>
+</div>
+</div>
+</div>
+<script>
+var M2=(function(){
+  var NS=12,SD=2500,TD=NS*SD;
+  var cs=-1,pl=false,el=0,lt=null,rf=null;
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function counter(id,tgt,ms){var s=null,e=document.getElementById(id);if(!e)return;(function run(ts){if(!s)s=ts;var p=Math.min((ts-s)/ms,1);e.textContent=Math.round(ease(p)*tgt);if(p<1)requestAnimationFrame(run);else e.textContent=tgt;})(performance.now());}
+  function animIn(sl,idx){
+    var wis=sl.querySelectorAll('.m2-wi-i');for(var i=0;i<wis.length;i++){wis[i].style.transition='none';wis[i].style.transform='translateY(105%)';}
+    var bars=sl.querySelectorAll('.m2-bar');for(var i=0;i<bars.length;i++){bars[i].style.transition='none';bars[i].style.width='0';}
+    var vrs=sl.querySelectorAll('.m2-vr');for(var i=0;i<vrs.length;i++){vrs[i].style.transition='none';vrs[i].style.opacity='0';vrs[i].style.transform='translateX(-14px)';}
+    var ribs=sl.querySelectorAll('.m2-rib');for(var i=0;i<ribs.length;i++){ribs[i].style.transition='none';ribs[i].style.transform='scaleX(0)';}
+    var tb=document.getElementById('m2tb'+idx);if(tb){tb.style.transition='none';tb.style.width='0';}
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var bars2=sl.querySelectorAll('.m2-bar');for(var i=0;i<bars2.length;i++){bars2[i].style.transition='width .18s ease';bars2[i].style.width='50px';}
+      var wis2=sl.querySelectorAll('.m2-wi-i');for(var j=0;j<wis2.length;j++){(function(e,d){setTimeout(function(){e.style.transition='transform .22s cubic-bezier(.16,1,.3,1)';e.style.transform='translateY(0)';},d);})(wis2[j],10+j*38);}
+      var vrs2=sl.querySelectorAll('.m2-vr');for(var k=0;k<vrs2.length;k++){(function(e,d){setTimeout(function(){e.style.transition='opacity .15s ease,transform .18s cubic-bezier(.16,1,.3,1)';e.style.opacity='1';e.style.transform='translateX(0)';},d);})(vrs2[k],160+k*45);}
+      var ribs2=sl.querySelectorAll('.m2-rib');for(var l=0;l<ribs2.length;l++){setTimeout(function(){ribs2[l].style.transition='transform .22s cubic-bezier(.16,1,.3,1)';ribs2[l].style.transform='scaleX(1)';},160);}
+      if(tb&&pl){setTimeout(function(){tb.style.transition='width '+SD+'ms linear';tb.style.width='100%';},25);}
+    });});
+  }
+  function show(idx){
+    if(idx===cs)return;
+    var prev=cs>=0?document.getElementById('m2s'+cs):null;
+    var next=document.getElementById('m2s'+idx);if(!next)return;
+    if(prev){prev.classList.remove('m2-on','m2-ein');prev.classList.add('m2-eout');setTimeout(function(){prev.className='m2-sl m2-b'+cs;},140);}
+    next.className='m2-sl m2-b'+idx+' m2-on m2-ein';
+    setTimeout(function(){next.classList.remove('m2-ein');},200);
+    cs=idx;animIn(next,idx);
+    if(idx===10)setTimeout(function(){counter('m2c1',10,500);counter('m2c2',50,600);},60);
+    dots(idx);
+  }
+  function tick(ts){
+    if(!pl)return;
+    if(lt===null)lt=ts;var dt=ts-lt;lt=ts;
+    el=Math.min(el+dt,TD);var pct=el/TD;
+    document.getElementById('M2PF').style.width=(pct*100)+'%';
+    document.getElementById('M2PH').style.left=(pct*100)+'%';
+    var s=Math.floor(el/1000);
+    document.getElementById('M2TD').textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)+' / 0:30';
+    var ns=Math.min(Math.floor(el/SD),NS-1);
+    if(ns!==cs)show(ns);
+    if(el>=TD){pl=false;ubtn();return;}
+    rf=requestAnimationFrame(tick);
+  }
+  function tog(){
+    pl=!pl;
+    if(pl){if(el>=TD){el=0;cs=-1;show(0);}lt=null;rf=requestAnimationFrame(tick);var tb=document.getElementById('m2tb'+cs);if(tb){var rem=SD-(el%SD);var p=(el%SD)/SD*100;tb.style.transition='none';tb.style.width=p+'%';setTimeout(function(){tb.style.transition='width '+rem+'ms linear';tb.style.width='100%';},20);}}
+    else{if(rf)cancelAnimationFrame(rf);var tb=document.getElementById('m2tb'+cs);if(tb){var w=parseFloat(tb.style.width)||0;tb.style.transition='none';tb.style.width=w+'%';}}
+    ubtn();
+  }
+  function ubtn(){document.getElementById('M2ICO').innerHTML=pl?'<rect x="1" y="0" width="4" height="16"/><rect x="9" y="0" width="4" height="16"/>':'<polygon points="2,0 14,8 2,16"/>';}
+  function seek(e){var r=document.getElementById('M2PW').getBoundingClientRect();var pct=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));el=pct*TD;lt=null;var ns=Math.min(Math.floor(el/SD),NS-1);show(ns);document.getElementById('M2PF').style.width=(pct*100)+'%';document.getElementById('M2PH').style.left=(pct*100)+'%';var s=Math.floor(el/1000);document.getElementById('M2TD').textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)+' / 0:30';if(pl){if(rf)cancelAnimationFrame(rf);rf=requestAnimationFrame(tick);}}
+  function dots(active){var h='';for(var i=0;i<NS;i++)h+='<button class="m2-dt'+(i===active?' m2-on':'')+'" onclick="M2.jump('+i+')"></button>';document.getElementById('M2DTS').innerHTML=h;}
+  function jump(idx){el=idx*SD;lt=null;show(idx);document.getElementById('M2PF').style.width=(el/TD*100)+'%';document.getElementById('M2PH').style.left=(el/TD*100)+'%';if(pl){if(rf)cancelAnimationFrame(rf);rf=requestAnimationFrame(tick);}}
+  animIn(document.getElementById('m2s0'),0);
+  setTimeout(function(){var r=document.getElementById('m2r0');if(r){r.style.transition='transform .25s cubic-bezier(.16,1,.3,1)';r.style.transform='scaleX(1)';}},220);
+  cs=0;dots(0);
+  return{tog:tog,seek:seek,jump:jump};
+})();
+</script>
+</div>
+</section>
+
+
+<hr class="divider">
+<section class="section" style="background:#fff">
+  <div class="section-inner">
+    <div class="section-title">Ce que disent nos clients</div>
+    <div class="testis">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">« Requea nous a permis de déployer notre réseau de télérelève eau en 3 semaines. Zéro dépendance opérateur, les données restent chez nous. »</div>
+        <div class="testi-author">Jean-Marc D.</div>
+        <div class="testi-role">DSI — Syndicat des eaux, 15 000 abonnés</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">« L'équipe d'ingénieurs est très réactive. On a une vraie expertise LoRaWAN en face, pas un commercial qui revend une solution packagée. »</div>
+        <div class="testi-author">Sophie L.</div>
+        <div class="testi-role">Cheffe de projet IoT — Agglomération, 80 000 hab.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+<section class="section">
+  <div class="section-inner">
+    <div class="section-title">Comment ça se passe</div>
+    <div class="process-row">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Démo 30 min</div><div class="step-lbl">Présentation de la plateforme avec un ingénieur</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Audit de votre besoin</div><div class="step-lbl">Analyse de votre infrastructure et cas d'usage</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Proposition sur mesure</div><div class="step-lbl">Architecture + devis sous 48h</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Déploiement</div><div class="step-lbl">Mise en prod accompagnée en 30 jours</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <h3>Prêt à déployer votre réseau IoT ?</h3>
+  <p>30 minutes avec un ingénieur LoRaWAN — sans engagement, sans commercial</p>
+  <div class="cta-btns">
+    <button class="btn-p" onclick="document.getElementById('form-hero').scrollIntoView({behavior:'smooth'})">Réserver ma démo gratuite</button>
+    <button class="btn-s">Voir nos cas clients</button>
+  </div>
+</div>
+
+<footer>© 2026 Requea — Plateforme IoT LoRaWAN made in France · requea.com</footer>
+
+<script>
+const CATS=[{id:'all',label:'Tout voir'},{id:'reseau',label:'Réseau IoT'},{id:'data',label:'Données'},{id:'supervision',label:'Supervision'},{id:'integration',label:'Intégration'},{id:'securite',label:'Sécurité'}];
+
+const FEATURES=[
+  {cat:'reseau',title:'Déploiement réseau LoRaWAN',desc:'Configuration passerelles, capteurs et cœur de réseau guidée par nos ingénieurs.',tag:'Clé en main',sans:'Manuel — expertise requise',icon:'<path d="M3 9a6 6 0 0 1 12 0" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M5.5 11.5a4 4 0 0 1 7 0" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="9" cy="14" r="1.5" fill="#AB2346"/>'},
+  {cat:'reseau',title:'Réseau privé sans opérateur',desc:'Aucun abonnement SIM ni 4G. Infrastructure 100% maîtrisée et indépendante.',tag:'Indépendance totale',sans:'Dépendance opérateur permanente',icon:'<rect x="3" y="8" width="12" height="8" rx="2" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M6 8V6a3 3 0 0 1 6 0v2" stroke="#AB2346" stroke-width="1.5" fill="none"/>'},
+  {cat:'reseau',title:'Interopérabilité multi-protocoles',desc:'LoRaWAN, Wize, NB-IoT et protocoles ouverts supportés nativement.',tag:'Multi-protocoles',sans:'Limité à 1 seul protocole',icon:'<circle cx="9" cy="9" r="6" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M9 3v12M3 9h12" stroke="#AB2346" stroke-width="1" fill="none"/>'},
+  {cat:'reseau',title:'Scalabilité illimitée',desc:"De 10 à plusieurs milliers d'objets connectés sans refonte d'architecture.",tag:'Illimité',sans:'Limité techniquement',icon:'<rect x="2" y="12" width="3" height="5" rx="1" fill="#AB2346"/><rect x="7" y="8" width="3" height="9" rx="1" fill="#AB2346"/><rect x="12" y="4" width="3" height="13" rx="1" fill="#AB2346" opacity=".7"/>'},
+  {cat:'data',title:'Collecte & centralisation des données',desc:'Agrégation automatique de tous vos capteurs sur une plateforme unifiée.',tag:'Temps réel',sans:'Scripts sur mesure à développer',icon:'<path d="M9 3v12M5 7l4-4 4 4" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="14" width="12" height="3" rx="1.5" fill="#AB2346" opacity=".4"/>'},
+  {cat:'data',title:'Télérelève compteurs eau & énergie',desc:'Index automatiques, détection de fuites, rapports périodiques générés.',tag:'Eau, énergie, gaz',sans:'Relevé terrain manuel uniquement',icon:'<path d="M9 3c0 0-5 4-5 8a5 5 0 0 0 10 0c0-4-5-8-5-8z" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M7 13a2 2 0 0 0 4 0" stroke="#AB2346" stroke-width="1.2" fill="none"/>'},
+  {cat:'data',title:'Tableaux de bord personnalisables',desc:'Graphiques, cartographie interactive, exports selon vos besoins métier.',tag:'Configurable',sans:'Aucun dashboard natif',icon:'<rect x="2" y="2" width="6" height="6" rx="1" fill="#AB2346" opacity=".5"/><rect x="10" y="2" width="6" height="6" rx="1" fill="#AB2346"/><rect x="2" y="10" width="6" height="6" rx="1" fill="#AB2346" opacity=".3"/><rect x="10" y="10" width="6" height="6" rx="1" fill="#AB2346" opacity=".7"/>'},
+  {cat:'supervision',title:'Supervision temps réel',desc:"État, connectivité et statut de chaque objet connecté visible à l'instant T.",tag:'Temps réel',sans:'Surveillance manuelle impossible',icon:'<circle cx="9" cy="9" r="6" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M9 6v3l2 2" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round"/>'},
+  {cat:'supervision',title:"Alertes & détection d'anomalies",desc:'Seuils paramétrables, notifications instantanées par email ou webhook.',tag:'Automatique',sans:'Pas de détection automatique',icon:'<path d="M9 3L2 15h14L9 3z" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linejoin="round"/><line x1="9" y1="8" x2="9" y2="11" stroke="#AB2346" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="13" r=".8" fill="#AB2346"/>'},
+  {cat:'supervision',title:'Gestion des droits & profils',desc:'Accès différenciés selon rôles, périmètres géographiques et responsabilités.',tag:'Multi-profils',sans:'Pas de gestion des droits',icon:'<circle cx="7" cy="7" r="3" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M2 16c0-3 2-5 5-5" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="13" cy="12" r="2.5" stroke="#AB2346" stroke-width="1.2" fill="none" opacity=".6"/>'},
+  {cat:'integration',title:'API ouverte & intégrations tierces',desc:'API REST documentée. Compatible ERP, SCADA, SIG et outils métiers existants.',tag:'API REST',sans:'Développements spécifiques requis',icon:'<rect x="2" y="6" width="5" height="6" rx="1" stroke="#AB2346" stroke-width="1.5" fill="none"/><rect x="11" y="6" width="5" height="6" rx="1" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M7 9h4" stroke="#AB2346" stroke-width="1.5" stroke-linecap="round"/><path d="M9 7.5v3" stroke="#AB2346" stroke-width="1.5" stroke-linecap="round"/>'},
+  {cat:'integration',title:'Support & accompagnement ingénieurs',desc:'Déploiement, formation, maintenance évolutive par une équipe dédiée en France.',tag:'Équipe FR dédiée',sans:'Prestataires multiples non coordonnés',icon:'<circle cx="9" cy="7" r="3" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M3 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round"/>'},
+  {cat:'securite',title:'Hébergement souverain & RGPD',desc:'Données hébergées et sécurisées en France. Conformité RGPD native garantie.',tag:'100% France',sans:'Dépend du prestataire choisi',icon:'<path d="M9 2L2 5.5v5c0 3.5 3.5 6 7 6.5 3.5-.5 7-3 7-6.5v-5L9 2z" stroke="#AB2346" stroke-width="1.5" fill="none"/><path d="M6 9l2 2 4-4" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  {cat:'securite',title:'Réversibilité & migration sans lock-in',desc:'Architecture ouverte, migration libre. Vos données vous appartiennent toujours.',tag:'Sans engagement',sans:'Risque de lock-in fournisseur',icon:'<path d="M4 9a5 5 0 0 1 9.9-1M3.5 12.5l.5-3.5 3 1" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9a5 5 0 0 1-9.9 1m10.4-3.5l-.5 3.5-3-1" stroke="#AB2346" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+];
+
+let cur='all';
+
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=CATS.map(c=>`<button class="tab${c.id===cur?' active':''}" onclick="sel('${c.id}')">${c.label}</button>`).join('');
+}
+
+function sel(id){cur=id;renderTabs();renderGrid();}
+
+function renderGrid(){
+  const list=cur==='all'?FEATURES:FEATURES.filter(f=>f.cat===cur);
+  document.getElementById('feat-grid').innerHTML=list.map((f,i)=>`
+    <div class="feat-item" style="transition-delay:${i*50}ms">
+      <div class="fi-icon"><svg viewBox="0 0 18 18" fill="none">${f.icon}</svg></div>
+      <div class="fi-title">${f.title}</div>
+      <div class="fi-desc">${f.desc}</div>
+      <div class="fi-tags">
+        <span class="fi-tag t-yes"><span class="tdot-y"></span>Requea : ${f.tag}</span>
+        <span class="fi-tag t-no"><span class="tdot-n"></span>Sans : ${f.sans}</span>
+      </div>
+    </div>`).join('');
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.feat-item').forEach((c,i)=>setTimeout(()=>c.classList.add('vis'),i*50));
+  });
+  const t=list.length,a=list.length,n=0;
+  document.getElementById('cnt-t').textContent=t;
+  document.getElementById('cnt-a').textContent=a;
+  document.getElementById('cnt-n').textContent=n;
+  setTimeout(()=>{
+    document.getElementById('pb-t').style.width='100%';
+    document.getElementById('pb-a').style.width='100%';
+    document.getElementById('pb-n').style.width='0%';
+  },200);
+}
+
+renderTabs();
+renderGrid();
+</script>
+</body>
+</html>
