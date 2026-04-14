@@ -25,15 +25,22 @@ nav{background:#212529;padding:12px 40px;display:flex;align-items:center;justify
 .bullet{display:flex;align-items:center;gap:9px;color:#C8D6EC;font-size:12.5px}
 .bdot{width:6px;height:6px;border-radius:50%;background:#AB2346;flex-shrink:0}
 
-.hero-right{width:250px;flex-shrink:0}
-.form-card{background:#fff;border-radius:10px;padding:20px 18px}
-.form-title{font-size:14px;font-weight:700;color:#212529;margin-bottom:3px}
-.form-sub{font-size:11px;color:#888;margin-bottom:14px}
-.form-card input,.form-card select{width:100%;border:1px solid #D0D5DD;border-radius:5px;padding:9px 11px;font-size:12px;color:#212529;margin-bottom:9px;display:block;background:#fff;outline:none}
+.hero-right{width:340px;flex-shrink:0}
+.form-card{background:#fff;border-radius:12px;padding:32px 28px;border:1px solid #E0DDD5}
+.form-title{font-size:22px;font-weight:800;color:#212529;margin-bottom:4px;letter-spacing:-.3px}
+.form-sub{font-size:12px;color:#888;margin-bottom:20px;display:flex;align-items:center;gap:6px}
+.form-sub::before{content:'';width:6px;height:6px;background:#22C55E;border-radius:50%}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.form-row.full{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:4px}
+.form-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#888}
+.form-card input,.form-card select{width:100%;border:1px solid #D0D5DD;border-radius:6px;padding:11px 14px;font-size:14px;color:#212529;display:block;background:#fff;outline:none;transition:border-color .2s}
+.form-card input::placeholder{color:#C0C0C0}
 .form-card input:focus,.form-card select:focus{border-color:#AB2346}
-.form-btn{width:100%;background:#AB2346;color:#fff;border:none;border-radius:5px;padding:11px;font-size:13px;font-weight:700;cursor:pointer}
-.form-btn:hover{background:#8C1C38}
-.form-micro{text-align:center;font-size:10px;color:#999;margin-top:8px}
+.form-card select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23212529' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;-webkit-appearance:none;appearance:none}
+.form-btn{width:100%;background:#AB2346;color:#fff;border:none;border-radius:6px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;transition:background .2s,transform .15s;margin-top:6px}
+.form-btn:hover{background:#8C1C38;transform:translateY(-1px)}
+.form-micro{text-align:center;font-size:11px;color:#999;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:5px}
 
 .stats{background:#fff;border-top:1px solid #E0DDD5;border-bottom:1px solid #E0DDD5;padding:18px 40px}
 .stats-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-around}
@@ -216,14 +223,23 @@ footer{background:#1A1E22;padding:16px 40px;text-align:center;font-size:11px;col
     </div>
     <div class="hero-right">
       <div class="form-card" id="form-hero">
-        <div class="form-title">Réservez votre démo gratuite</div>
-        <div class="form-sub">Réponse sous 24h par un ingénieur IoT</div>
-        <input type="text" placeholder="Prénom Nom">
-        <input type="email" placeholder="Email professionnel">
-        <select><option value="">Votre secteur</option><option>Eau / collectivité</option><option>Industrie IoT</option><option>Télécom / IT</option><option>Environnement</option><option>Autre</option></select>
-        <input type="text" placeholder="Nom de votre entreprise">
+        <div class="form-title">Demander une démo gratuite</div>
+        <div class="form-sub">Réponse sous 24h · Démo personnalisée 30 min</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Prénom</label><input type="text" placeholder="Jean"></div>
+          <div class="form-group"><label class="form-label">Nom</label><input type="text" placeholder="Dupont"></div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group"><label class="form-label">Email professionnel</label><input type="email" placeholder="jean.dupont@collectivite.fr"></div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group"><label class="form-label">Votre secteur</label><select><option value="">Sélectionnez votre secteur</option><option>Eau / collectivité</option><option>Syndicat des eaux</option><option>Régie / délégataire</option><option>Industrie IoT</option><option>Télécom / IT</option><option>Immobilier tertiaire</option><option>Environnement</option><option>Autre</option></select></div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group"><label class="form-label">Entreprise / Collectivité</label><input type="text" placeholder="Nom de votre structure"></div>
+        </div>
         <button class="form-btn">Réserver ma démo gratuite</button>
-        <div class="form-micro">Sans engagement — 30 min avec un expert</div>
+        <div class="form-micro">🔒 Sans engagement — vos données restent confidentielles</div>
       </div>
     </div>
   </div>
